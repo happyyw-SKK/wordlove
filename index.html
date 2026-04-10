@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#141a22" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>유튜브 토플 단어장</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/config.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>유튜브 토플 단어장</h1>
+        <p class="subtitle">
+          영상 링크의 자막(영어)에서 토플 수준의 단어를 골라 영영·영한 사전 형식으로 정리합니다.
+        </p>
+        <p class="nav-links">
+          <a href="deploy.html">GitHub 배포용 파일 받기</a>
+        </p>
+      </header>
+
+      <section class="card panel">
+        <details class="settings" id="settingsPanel">
+          <summary class="settings-summary">모바일 / 앱 연결 설정</summary>
+          <p class="settings-hint">
+            <strong>같은 Wi-Fi·로컬</strong>: PC에서 <code>npm start</code> 후 예:
+            <code>http://192.168.0.10:3847</code>
+            <br />
+            <strong>타인의 휴대폰·인터넷</strong>: 서버를 Render 등에 배포한 뒤 발급된
+            <code>https://…</code> 주소를 입력하거나, 배포 시 <code>js/config.js</code>의
+            <code>__APP_API_BASE__</code>에 넣어 두세요. 브라우저로 배포 URL에 직접 들어가면 비워도 됩니다.
+          </p>
+          <label class="label" for="apiBase">API 서버 주소</label>
+          <input
+            id="apiBase"
+            type="url"
+            name="apiBase"
+            autocomplete="off"
+            placeholder="비워두면 현재 페이지 주소 사용"
+            spellcheck="false"
+          />
+        </details>
+
+        <label class="label" for="videoUrl">유튜브 영상 링크</label>
+        <input
+          id="videoUrl"
+          type="url"
+          name="videoUrl"
+          autocomplete="url"
+          placeholder="https://www.youtube.com/watch?v=..."
+          spellcheck="false"
+        />
+
+        <div class="row">
+          <span class="label">단어 개수</span>
+          <div class="counts" role="radiogroup" aria-label="단어 개수">
+            <label class="chip"><input type="radio" name="wordCount" value="10" checked /> 10개</label>
+            <label class="chip"><input type="radio" name="wordCount" value="20" /> 20개</label>
+            <label class="chip"><input type="radio" name="wordCount" value="30" /> 30개</label>
+          </div>
+        </div>
+
+        <button type="button" id="generateBtn" class="primary">단어장 생성</button>
+        <button type="button" id="downloadBtn" class="secondary" disabled>
+          워드 파일로 다운로드 (.docx)
+        </button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section id="results" class="results hidden" aria-live="polite"></section>
+    </div>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#141a22" />
+    <title>GitHub 배포용 파일 받기</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>GitHub 배포용 실행 파일</h1>
+        <p class="subtitle">
+          아래 링크를 눌러 <strong>Windows용 .bat</strong>을 받은 뒤, 탐색기에서 더블클릭해 실행하세요.
+          (브라우저 보안상 웹 링크로 PC에서 자동 실행되지는 않습니다.)
+        </p>
+      </header>
+
+      <section class="card panel">
+        <p class="settings-hint" id="serverHint"></p>
+
+        <p class="label mt-sm">다운로드 링크</p>
+        <ul class="deploy-links">
+          <li>
+            <a id="linkPack" class="deploy-a" href="#" download>GITHUB_PACK.bat</a>
+            — ZIP 한 파일로 묶기 (<code>youtube-toefl-vocab-GitHub.zip</code> 생성)
+          </li>
+          <li>
+            <a id="linkPush" class="deploy-a" href="#" download>GITHUB_PUSH.bat</a>
+            — Git 저장소로 푸시 (Git 설치 필요)
+          </li>
+        </ul>
+
+        <p class="settings-hint mt-md">
+          배포된 주소에서 이 페이지를 열었다면, 링크를 길게 눌러 주소를 복사해 다른 PC에 붙여넣을 수 있습니다.
+        </p>
+
+        <p class="settings-hint">
+          <strong>주의:</strong> 받은 <code>.bat</code>은 프로젝트 폴더( <code>scripts</code> 폴더와 같은 위치)에 두고 실행해야 합니다.
+          프로젝트 전체(ZIP 또는 Git clone)를 받은 뒤 그 안의 <code>GITHUB_PACK.bat</code>을 실행하세요.
+        </p>
+
+        <p class="nav-back">
+          <a href="./">← 단어장으로 돌아가기</a>
+        </p>
+      </section>
+    </div>
+    <script src="js/deploy.js" defer></script>
+  </body>
+</html>

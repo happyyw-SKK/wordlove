@@ -1,0 +1,11 @@
+{
+  "name": "유튜브 토플 단어장",
+  "short_name": "토플 단어장",
+  "description": "유튜브 자막에서 토플 수준 단어를 추출합니다.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0c0f14",
+  "theme_color": "#141a22"
+}
